@@ -1,26 +1,34 @@
-# 暮色疾驰 · 双人对决
+# 暮色疾驰 · 好友联机
 
-WebGL 3D 驾驶 / 同屏双人竞速小游戏。`index.html` 是入口，`assets/` 是 5 张贴图拆出来的 WebP 文件，加载更快。
+WebGL 3D 驾驶小游戏：计时挑战、自由驾驶、本地双人、好友联机（PeerJS / WebRTC 直连）。
 
 ## 在线地址
 
 - GitHub Pages：https://helai1020.github.io/
-- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v3/index.html
-- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v3/index.html
+- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v4/index.html
+- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v4/index.html
+
+## 好友联机怎么用
+
+1. 双方打开同一个网址，点「好友联机」。
+2. 一方点「创建房间」，把 8 位房间码或「邀请链接」发给好友。
+3. 好友输入房间码（或打开邀请链接）加入，双方选车并准备后自动发车。
+
+说明：GitHub Pages 是纯静态托管，不能运行压缩包里的中继服务器。网页版的联机通过 PeerJS 公共服务（0.peerjs.com）完成信令，之后 WebRTC 直连；如果「创建房间」连不上，可点「房间服务连不上？试试手动配对」，双方互发口令即可。若要更稳定的中继版（房间码 + 邀请链接、不依赖 PeerJS 公共服务器），需要把《暮色疾驰-可选中继服务器.zip》中的 `server.cjs` 部署到支持 WebSocket 的公网主机。
 
 ## 操作
 
 - 手机单人：进入比赛后，左下角 `◀` `▶` 转向，右下角「刹车」「油门」。
-- 手机双人：主菜单选「双人对决」，两人各选一辆车后开始；每半屏各有自己的转向、刹车、油门和复位按键。
+- 手机本地双人：主菜单选「本地双人」，两人各选一辆车后开始；每半屏各有自己的按键。
 - 电脑：P1 用 `W` `A` `S` `D` + 空格，P2 用方向键 + `/`；P1 `X` 复位，P2 `.` 复位。
-- 横屏：横屏为左右分屏，竖屏为上下分屏。网页不能强制旋转手机，请打开手机「自动旋转」后横放；右上角的全屏按钮在支持的浏览器里会尝试锁定横屏。
+- 横屏：横屏为左右分屏，竖屏为上下分屏。网页不能强制旋转手机，请打开手机「自动旋转」后横放；右上角全屏按钮在支持的浏览器里会尝试锁定横屏。
 
 ## 更新方法
 
-把新的 `index.html` 和 `assets/` 整体替换并提交到 `main` 分支，GitHub Pages 会自动重新发布（约 1 分钟）。
+把新的 `index.html`、`assets/` 和可选资源整体替换并提交到 `main` 分支，GitHub Pages 会自动重新发布（约 1 分钟）。
 
 ## 说明
 
-- 贴图已从原文件拆成独立 WebP 文件（质量 85），HTML 约 150 KB，资源合计约 2.5 MB。
+- 贴图已从原文件拆成独立 WebP 文件（质量 85），入口 HTML 约 270 KB（含内联 PeerJS 库），资源合计约 2.5 MB。
 - 每张贴图单独加载并显示进度；失败会显示具体原因和「重新加载」按钮，不会无限转圈。
-- 页面只请求本仓库的 `assets/`，加载完成后离线也能玩。
+- 除联机所用的 PeerJS/STUN/TURN 服务外，页面不请求外部资源；加载完成后离线也能玩单人和本地双人。
