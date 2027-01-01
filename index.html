@@ -3533,7 +3533,7 @@ async function boot(){
   loading.textContent='正在加载雪岭湖畔… '+done+'/'+entries.length;
  }));
  loading.textContent='正在准备车库和起点…';
- await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+ await new Promise(r=>setTimeout(r,50));
  initGL(images);setupControls();render();
  window.addEventListener('resize',()=>{Q=1;resize();dirty=true});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();fail('正在恢复图形设备…')});

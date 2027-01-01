@@ -5,8 +5,8 @@ WebGL 3D 驾驶小游戏：计时挑战、自由驾驶、本地双人、好友�
 ## 在线地址
 
 - GitHub Pages：https://helai1020.github.io/
-- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v4/index.html
-- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v4/index.html
+- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v5/index.html
+- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v5/index.html
 
 ## 好友联机怎么用
 
