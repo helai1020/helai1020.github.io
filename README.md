@@ -1,12 +1,12 @@
 # 暮色疾驰 · 好友联机
 
-WebGL 3D 驾驶小游戏：计时挑战、自由驾驶、本地双人、好友联机（PeerJS / WebRTC 直连）。
+WebGL 3D 驾驶小游戏：计时挑战、自由驾驶、本地双人、好友联机（PeerJS / WebRTC 直连），带画质档位（自动 / 流畅 / 均衡 / 高清）。
 
 ## 在线地址
 
 - GitHub Pages：https://helai1020.github.io/
-- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v5/index.html
-- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v5/index.html
+- jsDelivr 镜像：https://cdn.jsdelivr.net/gh/helai1020/helai1020.github.io@v6/index.html
+- jsDelivr 备用节点：https://gcore.jsdelivr.net/gh/helai1020/helai1020.github.io@v6/index.html
 
 ## 好友联机怎么用
 
@@ -25,10 +25,11 @@ WebGL 3D 驾驶小游戏：计时挑战、自由驾驶、本地双人、好友�
 
 ## 更新方法
 
-把新的 `index.html`、`assets/` 和可选资源整体替换并提交到 `main` 分支，GitHub Pages 会自动重新发布（约 1 分钟）。
+把新的 `index.html` 和 `assets/` 整体替换并提交到 `main` 分支，GitHub Pages 会自动重新发布（约 1 分钟）。
 
 ## 说明
 
-- 贴图已从原文件拆成独立 WebP 文件（质量 85），入口 HTML 约 270 KB（含内联 PeerJS 库），资源合计约 2.5 MB。
+- 贴图已从原文件内嵌的 `<script>` 数据块拆成独立 WebP 文件（质量 85），入口 HTML 约 290 KB（含内联 PeerJS 库），资源合计约 2.4 MB。
+- 画质设置可选择自动、流畅、均衡、高清；游戏会按设备自动选择档位。
 - 每张贴图单独加载并显示进度；失败会显示具体原因和「重新加载」按钮，不会无限转圈。
 - 除联机所用的 PeerJS/STUN/TURN 服务外，页面不请求外部资源；加载完成后离线也能玩单人和本地双人。

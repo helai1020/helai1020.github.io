@@ -398,7 +398,26 @@ body.vs:not(.stacked) .p1 .raceHeader{left:max(5.9%,6.3em)}
 @media(max-aspect-ratio:1/1){.netBox .route{justify-content:start}}
 
 
-#retry{margin:1.6em auto 0;padding:.6em 1.4em;border:1px solid #ffffff66;border-radius:.5em;background:#ffffff1a;color:#fff;font-size:.9em;letter-spacing:.08em}#rotateHint{display:none;margin-top:1.1em;font-size:.82em;letter-spacing:.06em;opacity:.82;color:#fff;text-shadow:0 2px 7px #000;line-height:1.7}@media (pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}</style><link rel="preload" as="image" href="assets/sky.webp"><link rel="preload" as="image" href="assets/plants.webp"><link rel="preload" as="image" href="assets/tex.webp"><link rel="preload" as="image" href="assets/bough.webp"><link rel="preload" as="image" href="assets/summit.webp"></head>
+#graphicsButton{pointer-events:auto;display:flex;align-items:center;gap:.57em;height:2.78em;background:#07172770;border:1px solid #ffffff61;border-radius:2em;padding:0 1.07em;text-shadow:0 1px 5px #0009;backdrop-filter:blur(8px)}
+#graphicsButton:hover{background:#152333b5}
+#menu[hidden]~#tools #graphicsButton{display:none}
+#graphicsButton svg{width:1.27em}
+#qualityName{font-size:.88em;font-weight:650;white-space:nowrap;letter-spacing:.06em}
+#graphicsPanel{padding:0;color:var(--white);background:#0c1825f7;border:1px solid #ffffff36;border-radius:1em;width:min(30em,90vw);max-height:91vh;box-shadow:0 16px 82px #0007}
+#graphicsPanel,#graphicsPanel *{touch-action:pan-y}
+#graphicsPanel::backdrop{background:#04101ac2}
+#graphicsPanel article{padding:1.8em}
+#graphicsPanel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2em}
+#graphicsPanel strong{font-size:1.6em;letter-spacing:.07em;font-style:italic}
+#graphicsPanel button[data-mode]{gap:1.26em;justify-content:flex-start;padding:1.05em .94em;width:100%;border:1px solid #ffffff26;background:#ffffff06;border-radius:.54em;margin-top:.6em;text-align:left}
+#graphicsPanel button[aria-pressed=true]{border-color:#ffa366;color:#ffb074;background:#ff883716}
+#graphicsPanel small{font-size:.86em;color:#d5dce3}
+#graphicsPanel p{margin:1.5em 0 0;line-height:1.62;color:#c2cdd7;font-size:.86em}
+#graphicsPanel b{letter-spacing:.08em;flex-shrink:0}
+@media(max-height:510px) and (orientation:landscape){#graphicsPanel article{padding:1.12em 1.5em}#graphicsPanel header{margin-bottom:.7em}#graphicsPanel p{margin-top:.8em}#graphicsPanel button[data-mode]{padding:.72em}}
+@media(max-aspect-ratio:1/1){#graphicsButton{font-size:1.1em;height:2.52em}}
+
+#retry{margin:1.6em auto 0;padding:.6em 1.4em;border:1px solid #ffffff66;border-radius:.5em;background:#ffffff1a;color:#fff;font-size:.9em;letter-spacing:.08em}#rotateHint{display:none;margin-top:1.1em;font-size:.82em;letter-spacing:.06em;opacity:.82;color:#fff;text-shadow:0 2px 7px #000;line-height:1.7}@media (pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}</style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
@@ -503,7 +522,16 @@ body.vs:not(.stacked) .p1 .raceHeader{left:max(5.9%,6.3em)}
 <div id="extra"></div>
 <div class="actions"><button class="btn primary" id="resume">继续驾驶</button><button class="btn" id="restart">重新开始</button><button class="btn" id="back">主菜单</button></div></div>
 </section>
+<dialog id="graphicsPanel" aria-label="画质设置"><article>
+<header><strong>画质设置</strong><button class="icon" id="closeGraphics" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+<button data-mode="auto"><b>自动</b><small>根据设备选择流畅或均衡</small></button>
+<button data-mode="low"><b>流畅</b><small>低内存与核显优先 · 最高 30 帧</small></button>
+<button data-mode="medium"><b>均衡</b><small>保留近景细节与动态倒影 · 最高 60 帧</small></button>
+<button data-mode="high"><b>高清</b><small>精细树影与车身反光 · 最高 90 帧</small></button>
+<p>更换画质会重新加载游戏。比赛中会按帧率自动调整分辨率，车辆操控与比赛规则保持一致。</p>
+</article></dialog>
 <nav id="tools">
+<button id="graphicsButton" title="画质设置" aria-label="画质设置"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span id="qualityName">画质</span></button>
 <button class="icon" id="resetcar" title="车辆复位 (X)" aria-label="车辆复位" hidden><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button><button class="icon" id="cam" hidden aria-label="切换视角" title="切换视角 (C)"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <button class="icon" id="sound" aria-label="静音" title="静音 (M)"><svg><use href="#audio"/></svg></button>
 <button class="icon" id="fs" aria-label="全屏" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
@@ -524,11 +552,91 @@ function loadPeerLibrary(){
 
 }
 </script>
+
+
+
+
+
 <script>
-const files={"sky":"assets/sky.webp","plants":"assets/plants.webp","tex":"assets/tex.webp","bough":"assets/bough.webp","summit":"assets/summit.webp"};
 'use strict';
-const $=id=>document.getElementById(id), canvas=$('view');
-const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+const $=id=>document.getElementById(id),canvas=$('view');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+// The compact build ships smaller source textures. All physics, networking
+// and track coordinates are identical across graphics settings.
+const compact=document.documentElement.hasAttribute('data-compact');
+const settingsKey=compact?'dusk-graphics-lite-v6':'dusk-graphics-v6';
+const modes=['auto','low','medium','high'];
+let preference=compact?'low':'auto';
+try{const p=localStorage.getItem(settingsKey);if(modes.includes(p))preference=p}catch{}
+const requestedMode=new URLSearchParams(location.search).get('quality');
+if(modes.includes(requestedMode))preference=requestedMode;
+function chooseLevel(){
+ if(preference!=='auto')return modes.indexOf(preference)-1;
+ if(compact||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)return 0;
+ const ext=gl?.getExtension('WEBGL_debug_renderer_info');
+ const chip=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';
+ return /swiftshader|llvmpipe|intel.*\b(?:U?HD) graphics|microsoft basic|software renderer|mali-4/i.test(chip)?0:1
+}
+const level=chooseLevel(),eco=level===0,balanced=level===1;
+const targetLimit=gl?Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)):2048;
+const preset=(low,medium,high)=>level===0?low:level===1?medium:high;
+const shadowWidth=preset(384,640,1024),probeSize=preset(96,160,256);
+const treeNear=preset(28,47,69),treeFar=preset(47,74,97);
+const atlasCell=preset(128,192,256),noiseSize=preset(256,256,512);
+const textureSizes={
+ sky:preset(960,1440,1942),summit:preset(1280,1664,2048),
+ tex:preset(704,960,1254),plants:preset(640,896,1254),bough:preset(736,960,1254)
+};
+const graphicsPanel=$('graphicsPanel'),qualityButton=$('graphicsButton');
+function setupGraphics(){
+ const names=['流畅','均衡','高清'];
+ $('qualityName').textContent=(preference==='auto'?'自动 · ':'')+names[level];
+ for(const option of graphicsPanel.querySelectorAll('[data-mode]')){
+  option.setAttribute('aria-pressed',option.dataset.mode===preference);
+  option.onclick=()=>{
+   if(G.state!=='menu'||net||garage)return;
+   const mode=option.dataset.mode;
+   if(mode===preference){graphicsPanel.close();return}
+   try{localStorage.setItem(settingsKey,mode)}catch{}
+   graphicsPanel.close();
+   $('load').hidden=false;$('loading').textContent='正在应用画质设置…';
+   try{
+    if(!requestedMode&&localStorage.getItem(settingsKey)===mode){location.reload();return}
+   }catch{}
+   const next=new URL(location.href);
+   next.searchParams.set('quality',mode);location.replace(next.href)
+  }
+ }
+ qualityButton.onclick=()=>{if(!net&&G.state==='menu'){clearInput();graphicsPanel.showModal()}};
+ $('closeGraphics').onclick=()=>graphicsPanel.close();
+ graphicsPanel.addEventListener('click',e=>{if(e.target===graphicsPanel)graphicsPanel.close()});
+ graphicsPanel.addEventListener('close',()=>{qualityButton.blur();dirty=true})
+}
+const limitFPS=preset(30,60,90);
+let perfEpoch=0,perfFrames=0,perfLast=0,cooldown=0,slowRuns=0,warmFrames=0;
+function resetTiming(){
+ perfEpoch=perfLast=perfFrames=slowRuns=hqTimer=warmFrames=0;cooldown=0
+}
+function adaptResolution(now){
+ // Ignore the initial graphics driver warm-up and the first presented frame.
+ if(warmFrames<3){warmFrames++;return}
+ if(!perfEpoch||now-perfLast>1000){perfEpoch=perfLast=now;perfFrames=0;return}
+ perfLast=now;perfFrames++;
+ const elapsed=now-perfEpoch;
+ if(elapsed<800&&!(elapsed>=390&&perfFrames<7))return;
+ const fps=1000*perfFrames/elapsed;
+ perfEpoch=now;perfFrames=0;
+ if(now<cooldown)return;
+ const floorScale=preset(.60,.54,.52),target=preset(25,39,42);
+ slowRuns=fps<target?slowRuns+1:0;
+ if(Q>floorScale&&(fps<target*.7||slowRuns>=2)){
+  Q=max(floorScale,Q*(fps<target*.63?.73:.86));
+  cooldown=now+1400;resize();slowRuns=0;hqTimer=0;
+ }else if(fps>limitFPS*.91&&Q<1){
+  if(++hqTimer>=9){Q=min(1,Q+.065);resize();cooldown=now+3200;hqTimer=0}
+ }else hqTimer=0
+}
+
 const {abs,min,max,sqrt,sin,cos,floor,PI,exp,hypot}=Math,clamp=(v,l=0,h=1)=>max(l,min(h,v)),mix=(a,b,v)=>a+v*(b-a),lerp=(a,b,k,t)=>mix(a,b,1-exp(-k*t)),smooth=(a,b,x)=>{let r=clamp((x-a)/(b-a));return r*r*(3-2*r)};
 function hash(s){let v=sin(s*153.52+31.7)*74385.23;return v-floor(v)}
 const LEN=3600;
@@ -571,6 +679,7 @@ float sunCoverage(vec3 p,float bias){
  float n=(p.y+9.+bias)/48.;
  vec2 dx=vec2(.00157,.00062);
  vec2 dz=vec2(-.00093,.00105);
+ if(${eco?1:0}==1)return inside*smoothstep(n,n+.045,texture(shadowMap,q).r);
  vec4 samples=vec4(texture(shadowMap,q+dx).r,texture(shadowMap,q-dx).r,texture(shadowMap,q+dz).r,texture(shadowMap,q-dz).r);
  float shade=dot(smoothstep(vec4(n),vec4(n+.027),samples),vec4(.25));
  return shade*inside;
@@ -653,7 +762,7 @@ void main(){
  vec3 v=vec3(ray.x,p.y,ray.y);
  vec2 q=rangePoint(v,eye);
  float y=q.y;
- float lod=clamp(log2(1040./max(1.,size.y*lens.y)),0.,2.);
+ float lod=clamp(log2(.508*float(textureSize(summit,0).x)/max(1.,size.y*lens.y)),0.,2.);
  vec3 c=rangePhoto(q,lod);
  if(y>0.&&y<.527){
   vec3 smoothC=rangePhoto(q,lod+1.32);
@@ -703,7 +812,7 @@ void main(){
  vec2 bias=vec2(micro*.55+(n2.r-.5)*.29,(n2.b-.5)+micro*2.4+(ns.b-.5)*.45);
  vec2 a=refl+bias*vec2(.84,1.55)*rough;
  vec2 dy=vec2(0.,rough*.46);
- vec3 reflection=texture(reflectTex,a).rgb*.44+(texture(reflectTex,a+dy).rgb+texture(reflectTex,a-dy).rgb)*.19+
+ vec3 reflection=${eco?1:0}==1?texture(reflectTex,a).rgb:texture(reflectTex,a).rgb*.44+(texture(reflectTex,a+dy).rgb+texture(reflectTex,a-dy).rgb)*.19+
  (texture(reflectTex,a+dy*2.).rgb+texture(reflectTex,a-dy*2.).rgb)*.09;
  float fresnel=pow(sat(1.-eye.y/length(rel)),3.);
  vec3 base=vec3(.093,.114,.141)+asph*.178+micro*.34+(m-.5)*.08;
@@ -838,7 +947,7 @@ void main(){
    c.rgb/=max(.18,c.a);
   }
  else c=texture(plants,uv);
- float a=smoothstep(.065,.68,c.a);if(info.x<.5)a=smoothstep(.047,.595,c.a)*smoothstep(69.,97.,length(rel.xz));
+ float a=smoothstep(.065,.68,c.a);if(info.x<.5)a=smoothstep(.047,.595,c.a)*(mirrored>1.5||(${eco?1:0}==1&&mirrored>.5)?1.:smoothstep(${treeNear}.,${treeFar}.,length(rel.xz)));
  if(a<.02)discard;
  float v=info.z;
  vec3 col=c.rgb*vec3(.842,.938,1.05)*info.y;
@@ -875,7 +984,7 @@ void main(){
   float edge=max(abs(a.g-e.g),abs(b.g-d.g));
   c=mix(c,(a+b+d+e)*.25,.46*smoothstep(.04,.23,edge));
  }
- if(amount>.0003){
+ if(${eco?0:1}==1&&amount>.0003){
   vec2 b=dir*amount;
   c=c*.40+(texture(frameTex,p-b*.31).rgb+texture(frameTex,p-b*.63).rgb+texture(frameTex,p-b).rgb)*.20;
  }
@@ -928,77 +1037,106 @@ void main(){
  c+=(grain-.5)*.012;
  outCol=vec4(c,1.);
 }`;
-function makeProgram(v,f){
- function compile(type,code){
-  const s=gl.createShader(type);gl.shaderSource(s,common+code);gl.compileShader(s);
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;
+// Submit all link jobs before querying their status, so texture decoding
+// can overlap shader compilation without nine sequential GPU round trips.
+function submitProgram(v,f){
+ const p=gl.createProgram();
+ for(const [type,code] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
+  const sh=gl.createShader(type);
+  gl.shaderSource(sh,common+code);gl.compileShader(sh);gl.attachShader(p,sh);gl.deleteShader(sh)
  }
- const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);
- if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
- const u={};gl.useProgram(p);
- for(const name of ['rivalPose','rivalAlpha','edition','showroom','opacity','plateRow','studioColor','floorLight'])u[name]=gl.getUniformLocation(p,name);
- for(let k of ['eye','lens','motion','act','size','shift','lampPos','bonnet','objectPose','carPose','loads','crop','mapView','mapCenter','mirrored'])u[k]=gl.getUniformLocation(p,k);
- ['sky','car','trees','plants','asphalt','stone','dirt','grass','noiseTex','reflectTex','art','frameTex','spray','needles','summit','shadowMap'].forEach((k,i)=>gl.uniform1i(gl.getUniformLocation(p,k),i));
- return {p,u};
+ gl.linkProgram(p);return p
 }
+function useLinked(p){
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
+  const reason=gl.getAttachedShaders(p).map(s=>gl.getShaderInfoLog(s)).join(' ');
+  throw Error(gl.getProgramInfoLog(p)+' '+reason)
+ }
+ for(const s of gl.getAttachedShaders(p))gl.detachShader(p,s);
+ const u={};gl.useProgram(p);
+ for(const name of ['rivalPose','rivalAlpha','edition','showroom','opacity','plateRow','studioColor','floorLight','eye','lens','motion','act','size','shift','lampPos','bonnet','objectPose','carPose','loads','crop','mapView','mapCenter','mirrored'])u[name]=gl.getUniformLocation(p,name);
+ ['sky','car','trees','plants','asphalt','stone','dirt','grass','noiseTex','reflectTex','art','frameTex','spray','needles','summit','shadowMap'].forEach((k,i)=>gl.uniform1i(gl.getUniformLocation(p,k),i));
+ return {p,u}
+}
+const makeProgram=(v,f)=>useLinked(submitProgram(v,f));
+function preparePrograms(){
+ const jobs=[[screenVS,skyFS],[geoVS,meshFS],[geoVS,roadFS],[geoVS,treeFS],[geoVS,propFS],[autoVS,autoFS],[screenVS,postFS],[coniferVS,coniferFS],[coniferVS,canopyFS]].map(([v,f])=>submitProgram(v,f));
+ gl.flush();
+ return ()=>{[skyProg,meshProg,roadProg,treeProg,propProg,carProg,fx,forestShader,canopyShader]=jobs.map(useLinked)}
+}
+const anisotropy=gl?.getExtension('EXT_texture_filter_anisotropic');
+const maxFilter=anisotropy?min(gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT),preset(1,2,4)):1;
 function initTexture(unit,im,repeat=false,aniso=1){
  const id=gl.createTexture();
  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,id);
- if(im instanceof Uint8Array)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,512,512,0,gl.RGBA,gl.UNSIGNED_BYTE,im);
+ if(im instanceof Uint8Array)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,noiseSize,noiseSize,0,gl.RGBA,gl.UNSIGNED_BYTE,im);
  else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  let edge=repeat?gl.MIRRORED_REPEAT:gl.CLAMP_TO_EDGE;
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,edge);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,edge);
- let ext=gl.getExtension('EXT_texture_filter_anisotropic');
- if(ext&&aniso>1)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,min(gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT),aniso));
+ if(anisotropy&&aniso>1&&maxFilter>1)gl.texParameterf(gl.TEXTURE_2D,anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,min(maxFilter,aniso));
  gl.generateMipmap(gl.TEXTURE_2D);texs[unit]=id;
 }
 function createTarget(unit,w,h,old){
+ w=min(w,targetLimit);h=min(h,targetLimit);
+ if(old&&old.w===w&&old.h===h)return old;
  if(old){gl.deleteTexture(old.tex);gl.deleteFramebuffer(old.fb);gl.deleteRenderbuffer(old.rb)}
  const tex=gl.createTexture(),fb=gl.createFramebuffer(),rb=gl.createRenderbuffer();
  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.texImage2D(gl.TEXTURE_2D,0,unit===15?gl.R8:gl.RGBA8,w,h,0,unit===15?gl.RED:gl.RGBA,gl.UNSIGNED_BYTE,null);
  for(const f of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,f,gl.LINEAR);
  for(const f of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,f,gl.CLAMP_TO_EDGE);
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
- gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
+ gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,unit===15?gl.DEPTH_COMPONENT16:gl.DEPTH_COMPONENT24,w,h);
  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);return {tex,fb,rb,w,h};
 }
 function resize(){
- let scale=min(max(1.16,window.devicePixelRatio||1),2,2560/innerWidth,1600/innerHeight)*Q;
- if(duel)scale=min(scale,1920/innerWidth,1200/innerHeight);
- stacked=split()&&innerWidth<innerHeight*1.08;
+ const w=max(1,innerWidth),h=max(1,innerHeight);
+ const maxW=preset(1152,1600,2560),maxH=preset(768,1024,1600);
+ const portrait=h>w,pxLimit=preset(1152*648,1600*900,2560*1440)*(duel?.85:1);
+ let scale=min(max(1,devicePixelRatio||1),preset(1.35,1.65,2),min(targetLimit,portrait?maxH:maxW)/w,min(targetLimit,portrait?maxW:maxH)/h,sqrt(pxLimit/(w*h)))*(garage?1:Q);
+ stacked=split()&&w<h*1.08;
  const cols=split()&&!stacked?2:1,rows=stacked?2:1;
- W=max(4,Math.round(innerWidth*scale/cols));H=max(4,Math.round(innerHeight*scale/rows));ratio=W/H;
- canvas.width=W*cols;canvas.height=H*rows;
+ W=max(4,Math.round(w*scale/cols));H=max(4,Math.round(h*scale/rows));ratio=W/H;
+ if(canvas.width!==W*cols)canvas.width=W*cols;
+ if(canvas.height!==H*rows)canvas.height=H*rows;
  document.body.classList.toggle('stacked',stacked);
- water=createTarget(9,floor(W*.48),floor(H*.48),water);
- full=createTarget(11,W,H,full);
- const quality=garage?1.85:H<540?2.55:duel?1.68:2;
+ const reflection=preset(.31,.39,.48);
+ if(!garage){
+  water=createTarget(9,max(1,floor(W*reflection)),max(1,floor(H*reflection)),water);
+  full=createTarget(11,W,H,full)
+ }
+ // Render the car separately so the paint and lamps remain legible at low Q.
+ const quality=garage?preset(1.12,1.32,1.75):min(preset(1.95,2.1,2.55),preset(1.52,1.72,2)*(duel?.91:1)/sqrt(Q));
  vehicleLayer=createTarget(12,Math.ceil((garage?W:min(.896*H,W))*quality),Math.ceil(H*(garage?.62:.47)*quality),vehicleLayer);
 }
 function surface(w,h=w){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function materialNoise(){
- let m=new Uint8Array(512*512*4);
+ const n=noiseSize,m=new Uint8Array(n*n*4),ar=new Float32Array(n*n),vals=new Float32Array(n*n);
+ const blend=new Float32Array(n),base=new Uint16Array(n);
  for(let c=0;c<4;c++){
-  let ar=new Float32Array(512*512);
+  ar.fill(0);
   let amp=1,total=0;
-  for(let sz=[8,32,128,4][c];sz<=512;sz*=2){
-   let vals=Float32Array.from({length:sz*sz},()=>Math.random()-.5);
-   for(let y=0;y<512;y++)for(let x=0;x<512;x++){
-    let X=x*sz/512,Y=y*sz/512,i=floor(X),j=floor(Y),u=smooth(0,1,X-i),v=smooth(0,1,Y-j),ix=(i+1)%sz,jy=(j+1)%sz;
-    ar[y*512+x]+=mix(mix(vals[j*sz+i],vals[j*sz+ix],u),mix(vals[jy*sz+i],vals[jy*sz+ix],u),v)*amp;
+  for(let sz=[8,32,128,4][c];sz<=n;sz*=2){
+   for(let i=0;i<sz*sz;i++)vals[i]=Math.random()-.5;
+   for(let i=0;i<n;i++){const a=i*sz/n;base[i]=a;blend[i]=smooth(0,1,a-base[i])}
+   for(let y=0;y<n;y++){
+    const j=base[y]*sz,jy=((base[y]+1)&(sz-1))*sz,v=blend[y];
+    for(let x=0;x<n;x++){
+     const i=base[x],u=blend[x],ix=(i+1)&(sz-1);
+     ar[y*n+x]+=mix(mix(vals[j+i],vals[j+ix],u),mix(vals[jy+i],vals[jy+ix],u),v)*amp;
+    }
    }
-   total+=amp;amp*=.58;
+   total+=amp;amp*=.58
   }
-  for(let i=0;i<ar.length;i++)m[i*4+c]=clamp(.5+ar[i]/total*1.61)*255;
+  for(let i=0;i<ar.length;i++)m[i*4+c]=clamp(.5+ar[i]/total*1.61)*255
  }
- return m;
+ return m
 }
 function signTexture(){
- const c=surface(1024),g=c.getContext('2d');
+ const size=preset(512,768,1024),c=surface(size),g=c.getContext('2d');g.scale(size/1024,size/1024);
  const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
  const poly=(col,...v)=>{g.fillStyle=col;g.beginPath();for(let i=0;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.closePath();g.fill()};
  rect(6,6,244,244,'#20201c');rect(12,12,232,232,'#ffbf3d');poly('#1a2024',47,21,129,21,209,128,129,235,47,235,126,128);
@@ -1011,11 +1149,22 @@ function signTexture(){
  for(let i=0;i<3;i++){rect(i*328,766,320,237,'#122333');rect(i*328,766,320,13,'#ffa725');label(i+1+' KM',i*328+160,906,90);rect(i*328+16,965,288,8,'#f9f4db')}
  return c;
 }
-function initGL(images){
- skyProg=makeProgram(screenVS,skyFS);meshProg=makeProgram(geoVS,meshFS);roadProg=makeProgram(geoVS,roadFS);treeProg=makeProgram(geoVS,treeFS);propProg=makeProgram(geoVS,propFS);carProg=makeProgram(autoVS,autoFS);fx=makeProgram(screenVS,postFS);
- ['sky','car','trees','plants'].forEach((s,i)=>{if(i!==2)initTexture(i,i===1?plateTexture():images[s])});
- for(let i=0;i<4;i++){let c=surface(612);c.getContext('2d').drawImage(images.tex,7+(i%2)*627,7+floor(i/2)*627,612,612,0,0,612,612);initTexture(4+i,c,true,i?2:4)}
- initTexture(8,materialNoise(),true);initTexture(13,images.bough,false,2);initTexture(14,images.summit);initTexture(10,signTexture());
+function uploadSurface(unit,c,wrap=false,aniso=1){
+ initTexture(unit,c,wrap,aniso);c.width=c.height=1
+}
+function useImage(key,im){
+ if(key==='tex'){
+  const s=im.width/1254,dim=Math.round(612*s);
+  const c=surface(dim),ctx=c.getContext('2d');
+  for(let i=0;i<4;i++){
+   ctx.drawImage(im,Math.round(s*(7+(i%2)*627)),Math.round(s*(7+floor(i/2)*627)),dim,dim,0,0,dim,dim);
+   initTexture(4+i,c,true,i?2:4)
+  }
+  c.width=c.height=1
+ }else initTexture(({sky:0,plants:3,bough:13,summit:14})[key],im,false,key==='bough'?2:1);
+ if(im.close)im.close()
+}
+function initGL(){
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.depthFunc(gl.LEQUAL);
  quadVAO=gl.createVertexArray();
@@ -1023,19 +1172,37 @@ function initGL(images){
 }
 class Batch{
  constructor(mode=gl.STATIC_DRAW){
-  this.buf=gl.createBuffer();this.vao=gl.createVertexArray();this.mode=mode;this.data=[];this.count=0;
+  this.buf=gl.createBuffer();this.vao=gl.createVertexArray();this.mode=mode;this.data=new Float32Array(mode===gl.STATIC_DRAW?1024:4096);this.used=0;this.count=0;
   gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===1?2:3,gl.FLOAT,false,32,[0,12,20][i])}
  }
- v(p,u,v,x,y,z){this.data.push(p[0],p[1],p[2],u,v,x,y,z)}
+ v(p,u,v,x,y,z){
+  let a=this.data;const i=this.used;
+  if(i>=a.length){const bigger=new Float32Array(a.length*2);bigger.set(a);this.data=a=bigger}
+  a[i]=p[0];a[i+1]=p[1];a[i+2]=p[2];a[i+3]=u;a[i+4]=v;
+  a[i+5]=x;a[i+6]=y;a[i+7]=z;this.used=i+8
+ }
  face(A,B,C,D,u0,v0,u1,v1,x,y=1,z=1,low=z){
   this.v(A,u0,v0,x,y,z);this.v(B,u1,v0,x,y,z);this.v(C,u1,v1,x,y,low);
   this.v(A,u0,v0,x,y,z);this.v(C,u1,v1,x,y,low);this.v(D,u0,v1,x,y,low);
  }
  finish(){
-  this.count=this.data.length/8;
-  gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.data),this.mode);this.data.length=0;
+  this.count=this.used/8;
+  if(this.used){
+   gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
+   if(this.mode===gl.STATIC_DRAW){
+    gl.bufferData(gl.ARRAY_BUFFER,this.data.subarray(0,this.used),gl.STATIC_DRAW);
+    this.data=null
+   }else{
+    if(!this.capacity||this.used>this.capacity){
+     this.capacity=this.used+512;gl.bufferData(gl.ARRAY_BUFFER,this.capacity*4,gl.DYNAMIC_DRAW)
+    }
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,this.data,0,this.used)
+   }
+   this.used=0
+  }
  }
+ dispose(){gl.deleteVertexArray(this.vao);gl.deleteBuffer(this.buf)}
  draw(){if(this.count){gl.bindVertexArray(this.vao);gl.drawArrays(gl.TRIANGLES,0,this.count)}}
 }
 let blocks=[],carBody,foliage,signs,vehicleLayer,carCrop=[0,0,1,1];
@@ -1067,12 +1234,12 @@ function verge(detail,d,k){
   detail.face(pointOnLeaf(w,0),pointOnLeaf(0,l*.32),pointOnLeaf(-w,0),pointOnLeaf(.002,-l*.68),0,0,1,1,leaf?9:10,.49+.48*b,a)
  }
  // Curved tufts on the bank in a mixture of bronze and deep green.
- for(let i=0;i<11;i++){
+ for(let i=0;i<preset(4,8,11);i++){
   let g=i*21+532,rx=r(g),height=.18+r(g+1)*.52,along=r(g+2)*2;
   let a=4.98+rx*1.63;
   const base=point(path,k*a,.012+rx*.17,along);
   let hue=r(g+3);
-  for(let n=0;n<6;n++){
+  for(let n=0;n<preset(3,4,6);n++){
    let angle=n*2.41+rx*28,l=height*(.53+.61*r(g+n+4)),dx=cos(angle),dz=sin(angle);
    const p=(u,w)=>[base[0]+dx*(u*u*.27*l+.063)+dz*w,base[1]+(u-.1)*l,base[2]+dz*(u*u*.28*l+.043)-dx*w];
    const w=.008+.021*r(g+11+n);
@@ -1083,7 +1250,7 @@ function verge(detail,d,k){
 }
 function outcrop(mesh,p,x,y,rx,ry,rz,seed){
  const rnd=i=>hash(seed+133.44*i);
- const cols=rx>1.5?11:8,rows=5,tilt=.31*(rnd(4)-.5),shear=.41*(rnd(9)-.5);
+ const cols=rx>1.5?preset(7,9,11):preset(5,7,8),rows=5,tilt=.31*(rnd(4)-.5),shear=.41*(rnd(9)-.5);
  let rings=[];
  for(let j=0;j<rows;j++){
   let ring=[],offset=tilt*(j/4-.5);
@@ -1135,7 +1302,7 @@ function scatterRocks(mesh,d,k,cliff){
 
 // Bake the same twelve crowns for the far side of the lake and beyond bends.
 function bakePines(){
- const atlas=createTarget(2,1024,1536);
+ const atlas=createTarget(2,atlasCell*4,atlasCell*6);
  gl.bindFramebuffer(gl.FRAMEBUFFER,atlas.fb);
  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -1143,7 +1310,7 @@ function bakePines(){
  gl.uniform4f(forestShader.u.lens,0,1,.5,1);
  gl.uniform1f(forestShader.u.mapView,2);
  for(let i=0;i<12;i++){
-  gl.viewport((i%4)*256,floor(i/4)*512,256,512);
+  gl.viewport((i%4)*atlasCell,floor(i/4)*atlasCell*2,atlasCell,atlasCell*2);
   const m=pineModels[i];
   m.positions.push(0,0,0,1,cos(i*4),sin(i*4),1,1);
   m.upload();m.draw();m.positions.length=0;
@@ -1162,11 +1329,34 @@ function buildWorld(){
  foliage=new Batch(gl.DYNAMIC_DRAW);signs=new Batch(gl.DYNAMIC_DRAW);
  blocks.length=Math.ceil((LEN+320)/32);
 }
+// Keep the road around each local camera. Cars may be kilometres apart
+// in split screen, so protect both windows while drawing either one.
+const resident=new Set();
+const scheduledBlocks=new Set();
+function prefetchRoad(d,i){
+ const n=i+11;
+ if(!window.requestIdleCallback||G.state!=='run'||d-i*32<6||n>=blocks.length||blocks[n]||scheduledBlocks.has(n))return;
+ const driver=G;
+ scheduledBlocks.add(n);
+ requestIdleCallback(slot=>{
+  scheduledBlocks.delete(n);
+  if(slot.timeRemaining()<4||blocks[n]||driver.state!=='run'||floor(driver.d/32)!==i||
+     (driver!==G&&!duel)||garage||document.hidden)return;
+  blocks[n]=roadBlock(n*32-32);resident.add(n)
+ })
+}
 function queueRoad(d){
  const i=floor(d/32);
- for(let n=max(0,i-2); n<min(blocks.length,i+11);n++){
-  if(!blocks[n])blocks[n]=roadBlock(n*32-32);
+ const j=duel?floor(drivers[1-viewIndex].d/32):i;
+ for(const n of resident){
+  if((n>=i-3&&n<=i+11)||(n>=j-3&&n<=j+11))continue;
+  const b=blocks[n];b.road.dispose();b.mesh.dispose();
+  blocks[n]=null;resident.delete(n)
  }
+ for(let n=max(0,i-2); n<min(blocks.length,i+11);n++){
+  if(!blocks[n]){blocks[n]=roadBlock(n*32-32);resident.add(n)}
+ }
+ prefetchRoad(d,i);
 }
 function roadBlock(s){
   const mesh=new Batch(),road=new Batch(),objs=[],posts=[];
@@ -1233,32 +1423,40 @@ function roadBlock(s){
     posts.push([d,0,3.82,10.12,2.15,0,520,1024,738,1]);
    }
   }
-  road.finish();mesh.finish();return {road,mesh,s,objs,posts};
+  road.finish();mesh.finish();
+  for(const item of objs){
+   const [d,l,y,w]=item;
+   item.pos=point(at(d),Math.sign(l)*max(abs(l),4.94+w*.5),y);
+   item.variant=item[5]+4*floor(hash(d*3.8)*3);
+   item.c=cos(hash(d*22.2)*6.283);item.s=sin(hash(d*22.2)*6.283)
+  }
+  return {road,mesh,s,objs,posts,trees:objs.filter(o=>o[5]<4)};
 }
 const treeRects=[[0,4,368,1014],[374,4,753,1014],[754,4,1130,1014],[1136,4,1535,1014],[1,164,622,535],[628,67,1253,548],[1,683,625,1146],[628,714,1253,1144]];
+const sortedObjects=[];
 function visibleGeometry(visible){
  for(let m of pineModels)m.positions.length=0;
- let list=[],sign=[],v=cos(yaw),u=sin(yaw);
+ let list=sortedObjects,v=cos(yaw),u=sin(yaw);list.length=0;
  for(const b of visible){
   for(const item of b.objs){
-   let [d,l,y,w,h,k,g]=item,p=point(at(d),Math.sign(l)*max(abs(l),4.94+w*.5),y),x=p[0]-eye[0],z=p[2]-eye[2],depth=x*u+z*v;
-   if(k<4&&d>G.d-37&&d<G.d+118){
-     const variant=k+4*floor(hash(d*3.8)*3);
-     const phi=hash(d*22.2)*6.283;
-     pineModels[variant].positions.push(...p,h,cos(phi),sin(phi),w/.369,g);
+   let [d,l,y,w,h,k,g]=item,p=item.pos,x=p[0]-eye[0],z=p[2]-eye[2],depth=x*u+z*v;
+   if(k<4&&d>G.d-35&&d<G.d+treeFar+16){
+     pineModels[item.variant].positions.push(p[0],p[1],p[2],h,item.c,item.s,w/.369,g);
    }
 
    if(depth<.2||depth>250||abs(x*v-z*u)>depth*ratio/(F*2)+w*.56+.5)continue;
-   if(depth>120&&k>3)continue;
-   list.push([depth,p,w,h,k,g,d]);
+   if(depth>preset(62,93,120)&&k>3)continue;
+   if(k<4&&level!==2&&!eco&&x*x+z*z<(treeNear-w)*(treeNear-w))continue;
+   item.depth=depth;list.push(item);
   }
-  for(const item of b.posts)sign.push(item);
+
  }
- list.sort((a,b)=>b[0]-a[0]);
- for(let [dep,p,w,h,k,g,d] of list){
+ list.sort((a,b)=>b.depth-a.depth);
+ for(const item of list){
+   const [d,,,w,h,k,g]=item,p=item.pos;
    const a=(l,b)=>[p[0]+v*w*l,p[1]+b*h,p[2]-u*w*l];
    if(k<4){
-     const slot=k+4*floor(hash(d*3.8)*3),u=slot%4*.25,v0=floor(slot/4)/3;
+     const slot=item.variant,u=slot%4*.25,v0=floor(slot/4)/3;
      const l=hash(d+3)<.5?-1:1;
      const t=(x,y)=>a(x*l*.628/.369,.48+.566*y);
      foliage.face(t(-.5,1),t(.5,1),t(.5,-1),t(-.5,-1),u+.003,v0+1/3-.002,u+.247,v0+.002,0,g,1,0);
@@ -1267,39 +1465,55 @@ function visibleGeometry(visible){
    const [x,y,X,Y]=treeRects[k],sw=k<4?1536:1254,sh=k<4?1024:1254,flip=hash(d+3)<.5;
    foliage.face(a(-.5,1),a(.5,1),a(.5,0),a(-.5,0),(flip?X:x)/sw,y/sh,(flip?x:X)/sw,Y/sh,k<4?0:1,g,1,0);
  }
- for(let [d,l,y,w,h,x0,y0,x1,y1,col] of sign){
+ for(const block of visible)for(let [d,l,y,w,h,x0,y0,x1,y1,col] of block.posts){
    let t=at(d);
    const a=(x,b)=>point(t,l+x*w,y+b*h);
    signs.face(a(-.5,1),a(.5,1),a(.5,0),a(-.5,0),x0/1024,y0/1024,x1/1024,y1/1024,0,col,0)
  }
  foliage.finish();signs.finish();for(let m of pineModels)m.upload();
 }
+let probeBatch;
+function probeTrees(near){
+ if(!probeBatch)probeBatch=new Batch(gl.DYNAMIC_DRAW);
+ for(const block of near)for(const [d,l,y,w,h,k,g] of block.trees){
+  const p=point(at(d),Math.sign(l)*max(abs(l),4.94+w*.5),y);
+  const dx=p[0]-eye[0],dz=p[2]-eye[2],dist=hypot(dx,dz);
+  if(dist>64||dist<.1)continue;
+  const slot=k+4*floor(hash(d*3.8)*3),u=slot%4*.25,v=floor(slot/4)/3;
+  const a=(sg,t)=>[p[0]+sg*w*.85*dz/dist,p[1]+h*(.48+.566*t),p[2]-sg*w*.85*dx/dist];
+  probeBatch.face(a(-1,1),a(1,1),a(1,-1),a(-1,-1),u+.003,v+1/3-.002,u+.247,v+.002,0,g,1,0)
+ }
+ probeBatch.finish()
+}
 let surroundings,probeAt=-333,probeStamp=-30,probeX=0;
 function reflectCar(){
  if(G.low&&!opponent())return;
  if(viewIndex===1&&abs(drivers[1].d-drivers[0].d)<3.6&&surroundings)return;
  if(!surroundings){
-   surroundings=createTarget(2,1024,256);
+   surroundings=createTarget(2,probeSize*4,probeSize);
    gl.activeTexture(gl.TEXTURE2);
    gl.bindTexture(gl.TEXTURE_2D,texs[2]);
  }
  const delta=abs(G.d-probeAt)+abs(G.x-probeX);
  if(delta<.52&&frameT-probeStamp<.65)return;
- if(delta<(duel?4:2)&&frameT-probeStamp<(duel?.105:.056))return;
+ if(delta<preset(13,6,duel?4:2)&&frameT-probeStamp<preset(.57,.21,duel?.105:.056))return;
  probeAt=G.d;probeX=G.x;probeStamp=frameT;
  const save=[eye,yaw,hy,F,ratio];
  gl.bindFramebuffer(gl.FRAMEBUFFER,surroundings.fb);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  eye=[G.px,1.013,G.pz];ratio=1;F=.49;hy=.5;
  let near=blocks.slice(max(0,floor(carD/32)-2),floor(carD/32)+3);
+ if(level!==2)probeTrees(near);
  for(let face=0;face<4;face++){
   yaw=face*PI/2;
-  gl.viewport(face*256,0,256,256);
+  gl.viewport(face*probeSize,0,probeSize,probeSize);
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
   use(skyProg);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);use(meshProg);
   for(let b of near)b.mesh.draw();
-  gl.enable(gl.BLEND);drawGrove();
+  gl.enable(gl.BLEND);
+  if(level===2)drawGrove();
+  else{gl.depthMask(false);use(treeProg);gl.uniform1f(treeProg.u.mirrored,2);probeBatch.draw();gl.depthMask(true)}
  }
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  [eye,yaw,hy,F,ratio]=save;
@@ -1358,8 +1572,12 @@ function drawWorld(list,mirror){
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);use(skyProg,mirror);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);
  if(!mirror){use(roadProg);for(let b of list)b.road.draw()}
- use(meshProg,mirror);for(let b of list){b.mesh.draw();if(!mirror&&b.s<G.d+50&&b.s+32>G.d-12)prepareVerge(b).draw()}
- gl.enable(gl.BLEND);use(propProg,mirror);signs.draw();drawGrove(mirror);
+ use(meshProg,mirror);for(let b of list){
+  if(mirror&&b.s>G.d+preset(110,175,400))break;
+  b.mesh.draw();
+  if(!mirror&&b.s<G.d+preset(26,38,50)&&b.s+32>G.d-12)prepareVerge(b).draw()
+ }
+ gl.enable(gl.BLEND);use(propProg,mirror);signs.draw();if(!mirror||!eco)drawGrove(mirror);
  gl.depthMask(false);use(treeProg,mirror);foliage.draw();
  gl.depthMask(true);if(!G.low&&mirror){poseCar(true)}
  const other=opponent();
@@ -1562,7 +1780,7 @@ void main(){
    outCol=vec4(color*opacity,opacity);
    return;
  }
- opacity*=1.-smoothstep(70.,104.,length(pos.xz-eye.xz));
+ opacity*=1.-smoothstep(${treeNear}.,${treeFar+6}.,length(pos.xz-eye.xz));
  if(opacity<.09)discard;
  outCol=vec4(fog(color,depth),opacity);
 }`;
@@ -1599,7 +1817,7 @@ function coniferModel(type,seed){
    quad(id,id+1,id+2,id+3)
   }
  }
- const layers=[21,20,22,18][type],bulge=span(.91,1.12);
+ const layers=Math.round([21,20,22,18][type]*preset(.76,.91,1)),bulge=span(.91,1.12);
  let phi=random()*6.28;
  function spray(start,a,length,depth,rise,bank,slot,lum){
   const dir=[cos(a),0,sin(a)];
@@ -1636,7 +1854,7 @@ function coniferModel(type,seed){
    let bank=span(.28,1.42)*(random()<.5?-1:1);
    let slot=twig?2:random()<.79?type:random()<.5?0:1;
    spray(dir,a,size,size*span(.32,.553)*(twig?.724:.914),size*bend,bank,slot,sc);
-   if(random()<.84){
+   if(random()<preset(.45,.66,.84)){
     let u=span(.24,.54),r=add3(dir,[size*u*cos(a),size*(u*bend-.084),size*u*sin(a)]);
     let l=size*span(.41,.72);
     spray(r,a+span(-.87,.87),l,l*span(.404,.69)*(twig?.79:1),l*(bend+span(-.36,.16)),-bank*.87,slot,sc*.91);
@@ -1652,17 +1870,21 @@ function coniferModel(type,seed){
  for(let i=0;i<2;i++){gl.enableVertexAttribArray(i+3);gl.vertexAttribPointer(i+3,4,gl.FLOAT,false,32,i*16);gl.vertexAttribDivisor(i+3,1)}
  let N=idx.length;
  return {positions:[],upload(){
-  gl.bindBuffer(gl.ARRAY_BUFFER,instances);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.positions),gl.DYNAMIC_DRAW)
+  const len=this.positions.length;
+  if(!len)return;
+  gl.bindBuffer(gl.ARRAY_BUFFER,instances);
+  if(!this.temp||this.temp.length<len){
+   this.temp=new Float32Array(max(256,len*2));gl.bufferData(gl.ARRAY_BUFFER,this.temp.byteLength,gl.DYNAMIC_DRAW)
+  }
+  this.temp.set(this.positions);gl.bufferSubData(gl.ARRAY_BUFFER,0,this.temp,0,len)
  },draw(){
   if(!this.positions.length)return;
   gl.bindVertexArray(vao);gl.drawElementsInstanced(gl.TRIANGLES,N,gl.UNSIGNED_SHORT,0,this.positions.length/8)
  }};
 }
 function prepareGrove(){
- forestShader=makeProgram(coniferVS,coniferFS);
- canopyShader=makeProgram(coniferVS,canopyFS);
  pineModels=Array.from({length:12},(_,i)=>coniferModel(i%4,4131*i+278));
- treeShadow=createTarget(15,1024,1536);
+ treeShadow=createTarget(15,shadowWidth,shadowWidth*1.5);
  bakePines();
 }
 function drawGrove(mirror=false){
@@ -1671,16 +1893,30 @@ function drawGrove(mirror=false){
  gl.uniform1f(forestShader.u.mapView,0);
  for(const m of pineModels)m.draw()
 }
-let lastMap=NaN;
+let secondShadow;
+function freeSecondView(){
+ if(secondShadow){disposeTarget(secondShadow);secondShadow=null}
+ if(viewCaches[1].surroundings)disposeTarget(viewCaches[1].surroundings);
+ viewCaches[0]={};viewCaches[1]={}
+}
+function disposeTarget(target){
+ gl.deleteFramebuffer(target.fb);gl.deleteTexture(target.tex);gl.deleteRenderbuffer(target.rb)
+}
 function forestMap(){
- const key=floor(G.d/3);
- if(lastMap===key)return;
- lastMap=key;
+ const span=preset(9,6,3),key=floor(G.d/span);
+ let target=treeShadow;
+ if(viewIndex===1&&duel&&treeShadow.key!==key){
+  if(!secondShadow)secondShadow=createTarget(15,shadowWidth,shadowWidth*1.5);
+  target=secondShadow
+ }
+ gl.activeTexture(gl.TEXTURE0+15);gl.bindTexture(gl.TEXTURE_2D,target.tex);
+ if(target.key===key){shadeCenter=target.center;return}
+ target.key=key;
  // Keep the shadow texels fixed to the ground when the map follows the car.
- let t=at(key*3+32);
+ let t=at(key*span+26);
  const texel=96/treeShadow.w;
- shadeCenter=[t.x,t.z].map(x=>Math.round(x/texel)*texel);
- gl.bindFramebuffer(gl.FRAMEBUFFER,treeShadow.fb);gl.viewport(0,0,treeShadow.w,treeShadow.h);
+ target.center=shadeCenter=[t.x,t.z].map(x=>Math.round(x/texel)*texel);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,target.fb);gl.viewport(0,0,target.w,target.h);
  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  use(canopyShader);
@@ -1961,7 +2197,7 @@ const times3=(a,t)=>[t*a[0],t*a[1],t*a[2]];
 const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function unit3(p){let s=hypot(...p);return s<1e-9?[0,1,0]:times3(p,1/s)}
 function plateTexture(){
- const c=surface(1178,1248),g=c.getContext('2d');
+ const scale=preset(.5,.75,1),c=surface(Math.round(1178*scale),1248*scale),g=c.getContext('2d');g.scale(scale,scale);
  g.save();g.scale(1,2);
  for(let i=0;i<3;i++){
  g.fillStyle='#101720';g.fillRect(0,0,768,208);
@@ -1986,17 +2222,26 @@ const carModels=new Map();
 const styles=[1,2,3,4,2,3,0];
 function modelFor(id){
  const variant=styles[id]||0;
- if(!carModels.has(variant))carModels.set(variant,buildCoupe(variant));
- return carModels.get(variant);
+ let model=carModels.get(variant);
+ if(model)carModels.delete(variant);
+ else{
+  if(carModels.size>=preset(2,3,5)){
+   const oldest=carModels.keys().next().value;
+   carModels.get(oldest).dispose();carModels.delete(oldest)
+  }
+  model=buildCoupe(variant)
+ }
+ carModels.set(variant,model);return model;
 }
 function buildCoupe(variant){
  const gt=variant===1,arrow=variant===2,classic=variant===3,rally=variant===4;
- const data=[],indices=[],cache=new Map(),tau=2*PI;
+ const data=[],indices=[],tau=2*PI;
+ const factor=preset(.60,.82,1);
  let wheel=0;
  function vertex(p,n,m){
-   let idx=cache.get(p);
+   let idx=p.vertexId;
    if(idx===undefined||data[idx*8+6]!==m||data[idx*8+3]!==n[0]||data[idx*8+4]!==n[1]||data[idx*8+5]!==n[2]){
-    idx=data.length/8;data.push(...p,...n,m,wheel);cache.set(p,idx);
+    idx=data.length/8;data.push(...p,...n,m,wheel);p.vertexId=idx;
    }
    indices.push(idx)
  }
@@ -2005,6 +2250,10 @@ function buildCoupe(variant){
   for(let p of [a,b,c,a,c,d])vertex(p,n,m);
  }
  function grid(U,V,fn,m){
+  if(level!==2){
+   if(U>9)U=max(8,Math.round(U*factor));
+   if(V>6)V=max(6,Math.round(V*factor));
+  }
   let rows=[];
   for(let i=0;i<=U;i++){
    let r=[];
@@ -2022,6 +2271,7 @@ function buildCoupe(variant){
   }
  }
  function pipe(path,r,m,steps=12,n=7,rY=r){
+  if(level!==2){if(steps>8)steps=max(7,Math.round(steps*factor));n=max(4,Math.round(n*factor))}
   let last;
   for(let i=0;i<=steps;i++){
    let u=i/steps,p=path(u),t=unit3(sub3(path(min(1,u+.0001)),path(max(0,u-.0001))));
@@ -2277,7 +2527,7 @@ function buildCoupe(variant){
    let [a,b]=profile[j-1],[c,d]=profile[j];
    grid(48,1,(u,v)=>tirePt(u,mix(a,c,v),mix(b,d,v)),5)
   }
-  for(let r of [.27,.284,.306,.323])pipe(u=>tirePt(u,r,half+.007),.002,5,48,4);
+  if(!eco)for(let r of [.27,.284,.306,.323])pipe(u=>tirePt(u,r,half+.007),.002,5,48,4);
   grid(48,1,(u,v)=>tirePt(u,.254,mix(-half,half,v)),2);
   grid(40,2,(u,v)=>tirePt(u,.251*v,-half),12);
   grid(44,2,(u,v)=>tirePt(u,.206*v,half-.061),15);
@@ -2302,9 +2552,11 @@ function buildCoupe(variant){
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
  for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,i*12)}
  const ibo=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
- gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);
- const count=indices.length;cache.clear();data.length=0;indices.length=0;
- return {count,draw(){gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)}};
+ const small=data.length/8<65536,format=small?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT;
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,small?new Uint16Array(indices):new Uint32Array(indices),gl.STATIC_DRAW);
+ const count=indices.length;data.length=0;indices.length=0;
+ return {count,dispose(){gl.deleteVertexArray(vao);gl.deleteBuffer(buf);gl.deleteBuffer(ibo)},
+  draw(){gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,count,format,0)}};
 }
 
 
@@ -2592,6 +2844,7 @@ function miniMap(){
  g.beginPath();g.moveTo(0,-25);g.lineTo(17,15);g.lineTo(0,10);g.lineTo(-17,15);g.closePath();g.fill();g.stroke();g.restore()
 }
 function setupControls(){
+ setupGraphics();
  setupRace();
  setupNetwork();
  $('race').onclick=()=>start(false);$('tour').onclick=()=>start(true);$('pause').onclick=()=>net?netExitPrompt():pause();
@@ -2601,7 +2854,7 @@ function setupControls(){
  $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();if(isTouch&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}}catch{}};
  document.addEventListener('fullscreenchange',()=>{$('fs').querySelector('use').setAttribute('href',document.fullscreenElement?'#shrink':'#expand')});
  document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||graphicsPanel.open)return;
   let k=e.code;
   if(e.target instanceof HTMLInputElement&&k!=='Escape')return;
   if(net&&networkKey(e,k))return;
@@ -2739,7 +2992,7 @@ function saveChoices(){
 }
 function pickCar(two){
  previousChoice=selected.slice();
- clearInput();garage=true;duel=two;countdown=0;G.state='garage';Q=1;resize();ui();
+ clearInput();garage=true;duel=two;countdown=0;G.state='garage';resize();ui();
  choose(0,selected[0]);choose(1,selected[1]);
 }
 function garageConfirm(){
@@ -2773,7 +3026,7 @@ const keysets=[{KeyW:'KeyW',KeyS:'KeyS',KeyA:'KeyA',KeyD:'KeyD',Space:'Space'},
 const viewCaches=[{},{}];
 function drawRace(){
  if(garage||!duel){render();paintMist();return}
- if(weather.width!==canvas.width||weather.height!==canvas.height){weather.width=canvas.width;weather.height=canvas.height}
+ if(!eco&&(weather.width!==canvas.width||weather.height!==canvas.height)){weather.width=canvas.width;weather.height=canvas.height}
  fg.clearRect(0,0,weather.width,weather.height);
  for(let i=0;i<2;i++){
   viewIndex=i;
@@ -2800,16 +3053,17 @@ function startDuel(){
   let x=i?1.56:-1.56;
   Object.assign(drivers[i],fresh(),{state:'run',home:0,seat:i,skin:selected[i],px:at(0).x+x,x,crossed:null,message:''});
  }
- G=drivers[0];Q=1;resize();ui();engineSound();frames=realTime=hqTimer=0;last=performance.now();updateRace();
+ G=drivers[0];resize();ui();engineSound();resetTiming();last=performance.now();updateRace();
 }
 function leaveRace(){
+ if(duel)freeSecondView();
  if(garage&&previousChoice)selected=previousChoice;
  previousChoice=null;
  const reset=duel||garage;
  garage=duel=false;countdown=0;viewIndex=0;winner=-1;
  clearInput();G=drivers[0];Object.assign(G,fresh(),{skin:selected[0],seat:0});
  document.body.classList.remove('vs','selecting');
- if(reset||Q!==1){Q=1;resize()}
+ if(reset)resize()
  ui();
 }
 function advanceDuel(dt){
@@ -3073,7 +3327,7 @@ function updateBay(){
 function netBay(n){
  if(n!==net)return;
  n.phase='bay';n.locked=false;n.starting=false;
- garage=true;duel=false;previousChoice=null;G.state='garage';Q=1;
+ garage=true;duel=false;previousChoice=null;G.state='garage';
  clearInput();resize();choose(0,selected[0]);ui()
 }
 function netChoice(){
@@ -3287,7 +3541,7 @@ function beginNetRace(n,start){
   const seat=i?1-n.seat:n.seat,x=seat?1.56:-1.56;
   Object.assign(drivers[i],fresh(),{state:'run',home:0,seat,skin:i?n.rival:selected[0],px:at(0).x+x,x,crossed:null,message:''})
  }
- G=drivers[0];clearInput();Q=1;resize();last=timeNow();frames=realTime=hqTimer=0;ui()
+ G=drivers[0];clearInput();resize();last=timeNow();resetTiming();ui()
 }
 
 // Both cars share the same road. Transmit distance and lateral offset instead
@@ -3358,7 +3612,7 @@ function advanceNet(now){
  if(n.sentFinal&&n.remoteFinal){
   G.state=drivers[1].state='end';n.phase='result';clearInput();ui();return
  }
- updateOnlineHUD(n,now)
+ if(now-lastHud>=1000/limitFPS-1){updateOnlineHUD(n,now);lastHud=now}
 }
 function updateOnlineHUD(n,now){
  updateHud();
@@ -3452,8 +3706,12 @@ async function pairStart(host,offer){
 const weather=$('weather'),fg=weather.getContext('2d'),mistPuff=surface(96),bg=mistPuff.getContext('2d');
 const grd=bg.createRadialGradient(48,48,0,48,48,47);
 grd.addColorStop(0,'#e0e9edb5');grd.addColorStop(.47,'#d0def262');grd.addColorStop(1,'#b3cfff00');bg.fillStyle=grd;bg.fillRect(0,0,96,96);
-let last=0,lastDraw=0,slowCount=0,frames=0,realTime=0,hqTimer=0;
+let last=0,lastDraw=0,hqTimer=0;
 function paintMist(){
+ if(eco||garage||G.state==='menu'){
+  if(weather.width!==1)weather.width=weather.height=1;
+  return
+ }
  if(weather.width!==canvas.width||weather.height!==canvas.height){weather.width=canvas.width;weather.height=canvas.height}
  let g=fg;
  if(!duel||garage)g.clearRect(0,0,weather.width,weather.height);
@@ -3462,7 +3720,7 @@ function paintMist(){
  const sp=G.v/57;
  if(!G.low){
   let x=carUV[0]*W,y=(1-carUV[1])*H,r=carWidth*W;
-  for(let k=0;k<64;k++){
+  for(let k=0;k<(balanced?30:64);k++){
    let u=(frameT*(1.16+sp)+hash(5+k))%1,s=k%2===0?1:-1,
        off=hash(k-6)-.5,sz=r*(.11+u*.74),dx=.39*s+(.49*s+off*.72-G.side*.049)*u;
    let px=x+dx*r,py=y+u*(.25+off*.68)*r;
@@ -3480,62 +3738,79 @@ function paintMist(){
  }
  g.stroke();g.restore();
 }
+let due=0,wasRunning=false,lastHud=0;
 function frame(now){
- let dt=clamp((now-last)/1000,0,.25);last=now;
- const running=G.state==='run';
- let redraw=running||dirty||((garage||G.state==='menu')&&now-lastDraw>=46);
- if(!document.hidden&&redraw){
-  frameT+=min(.25,(now-lastDraw)/1000);lastDraw=now;
-  if(running){
-   if(net)advanceNet(performance.now());
-   else{
-    let steps=Math.ceil(dt*110);
-    for(let i=0;i<steps;i++){if(duel)advanceDuel(dt/steps);else simulate(dt/steps)}
-    if(duel)updateRace();else updateHud()
-   }
-   setSound();
-   if(G.age>.65&&G.ready){
-    frames++;realTime+=dt;
-    if(realTime>1.35){
-     let fps=frames/realTime;
-     let q=Q;
-     if(fps<29&&Q>.54){q=max(.54,Q*(fps<17?.72:.87));hqTimer=0}
-     else if(fps>54&&Q<1){if(++hqTimer>=4){q=min(Q+.075,1);hqTimer=0}}
-     else hqTimer=0;
-     if(q!==Q){Q=q;resize()}
-     frames=0;realTime=0;
-    }
-   }
-  }
-  drawRace();dirty=false;
- }
  requestAnimationFrame(frame);
+ const running=G.state==='run';
+ if(running&&!wasRunning){last=now;due=now;resetTiming()}
+ wasRunning=running;
+ const dt=clamp((now-last)/1000,0,.25);last=now;
+ if(document.hidden||graphicsPanel.open)return;
+ if(running){
+  // Input, network clocks and physics keep updating between displayed frames.
+  if(net)advanceNet(performance.now());
+  else{
+   const steps=Math.ceil(dt*110);
+   for(let i=0;i<steps;i++){if(duel)advanceDuel(dt/steps);else simulate(dt/steps)}
+   if(now-lastHud>=1000/limitFPS-1){if(duel)updateRace();else updateHud();lastHud=now}
+  }
+  if(!dirty&&now+1.25<due)return;
+  const interval=1000/limitFPS;
+  due=now-due>interval?now+interval:due+interval;
+  setSound();adaptResolution(now)
+ }else if(!dirty){
+  if(garage){if(eco||now-lastDraw<(balanced?80:46))return}
+  else if(level!==2||G.state!=='menu'||now-lastDraw<66)return
+ }
+ frameT+=min(.25,(now-lastDraw)/1000);lastDraw=now;
+ drawRace();dirty=false
 }
-function fail(text){
- $('load').hidden=false;$('loading').textContent=text;
- const retry=$('retry');if(retry)retry.hidden=false;
-}
-function loadPic(url,label){
- return new Promise((resolve,reject)=>{
-  const im=new Image();let settled=false;
-  const timer=setTimeout(()=>{if(settled)return;settled=true;reject(new Error('图片加载超时：'+label))},240000);
-  const ok=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve(im)};
-  const no=()=>{if(settled)return;settled=true;clearTimeout(timer);reject(new Error('图片加载失败：'+label))};
-  im.onload=ok;im.onerror=no;im.src=url;
- });
-}
+function fail(text){$('load').hidden=false;$('loading').textContent=text;const retry=$('retry');if(retry)retry.hidden=false}
 async function boot(){
- if(!gl){fail('当前浏览器不支持 WebGL 2，请换用手机自带浏览器（Chrome、Safari、Edge）打开。');return}
- const loading=$('loading'),entries=Object.entries(files),images={};let done=0;
- loading.textContent='正在加载雪岭湖畔… 0/'+entries.length;
- await Promise.all(entries.map(async([key,url])=>{
-  images[key]=await loadPic(url,key);done++;
-  loading.textContent='正在加载雪岭湖畔… '+done+'/'+entries.length;
- }));
- loading.textContent='正在准备车库和起点…';
+ if(!gl){fail('当前窗口无法启动 3D 画面。请用 Chrome 或 Edge 打开本地的《暮色疾驰.html》，并启用图形加速。');return}
+ const finishPrograms=preparePrograms();
+ const assets=Object.keys(textureSizes);
+ let done=0;
+ async function decode(key){
+  const url='assets/'+key+'.webp';
+  let im=null,lastError=null;
+  for(let attempt=0;attempt<2&&!im;attempt++){
+   const controller=typeof AbortController!=='undefined'?new AbortController():null;
+   const timer=setTimeout(()=>{if(controller)controller.abort()},240000);
+   try{
+    const res=await fetch(url,controller?{signal:controller.signal}:undefined);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const bytes=new Uint8Array(await res.arrayBuffer());
+    if(window.createImageBitmap){
+     try{
+      const opts={premultiplyAlpha:'none',colorSpaceConversion:'none'};
+      if(!compact&&level!==2){opts.resizeWidth=textureSizes[key];opts.resizeQuality='medium'}
+      im=await createImageBitmap(new Blob([bytes],{type:'image/webp'}),opts);
+     }catch(e){lastError=e}
+    }
+    if(!im){
+     im=await new Promise((resolve,reject)=>{
+      const el=new Image();el.onload=()=>resolve(el);el.onerror=()=>reject(new Error('图片加载失败：'+key));el.src=url
+     });
+    }
+   }catch(e){lastError=e}
+   finally{clearTimeout(timer)}
+  }
+  if(!im)throw lastError||new Error('图片加载失败：'+key);
+  useImage(key,im);$('loading').textContent='正在加载雪岭湖畔　'+(++done)+' / 5'
+ }
+ const pending=Promise.all(Array.from({length:eco?2:3},async()=>{while(assets.length)await decode(assets.shift())}));
+ uploadSurface(1,plateTexture());uploadSurface(10,signTexture());
+ initTexture(8,materialNoise(),true);
+ await pending;
+ $('loading').textContent='正在准备起点…';
  await new Promise(r=>setTimeout(r,50));
- initGL(images);setupControls();render();
- window.addEventListener('resize',()=>{Q=1;resize();dirty=true});
+ finishPrograms();initGL();setupControls();render();dirty=false;
+ let resizeTimer;
+ window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{resize();dirty=true;resetTiming()},120)
+ });
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();fail('正在恢复图形设备…')});
  canvas.addEventListener('webglcontextrestored',()=>location.reload());
  $('load').hidden=true;last=lastDraw=performance.now();window.ready=true;window.readyAt=last;
